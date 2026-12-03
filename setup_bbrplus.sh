@@ -1,14 +1,15 @@
-cat << 'EOF' > setup_bbrplus.sh
 #!/bin/bash
 set -e
 
 GITHUB_USER="dsjakl1"
 GITHUB_REPO="centos-bbrplus"
-RELEASE_TAG="v1.0"
+BRANCH="main"
 TARGET_KERNEL="4.14.129-bbrplus"
 CURRENT_KERNEL=$(uname -r)
 WORK_DIR="/root/bbrplus"
-BASE_URL="https://github.com{GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}"
+
+RAW_HOST="://githubusercontent.com"
+BASE_URL="https://${RAW_HOST}/${GITHUB_USER}/${GITHUB_REPO}/${BRANCH}"
 
 # 2019原版 RPM 包官方 MD5 指纹（防篡改校验）
 EXPECTED_KERNEL_MD5="888694ea4ef805180052921cf6eade15"
@@ -172,5 +173,3 @@ echo ">>> 当前拥塞控制算法: $(sysctl -n net.ipv4.tcp_congestion_control)
 echo ">>> 当前队列调度算法: $(sysctl -n net.core.default_qdisc)"
 echo ">>> 全部配置已完成！请执行 reboot 进行最后一次重启使全部参数完全生效。"
 echo "=================================================="
-EOF
-
