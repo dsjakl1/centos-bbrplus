@@ -8,7 +8,7 @@ TARGET_KERNEL="4.14.129-bbrplus"
 CURRENT_KERNEL=$(uname -r)
 WORK_DIR="/root/bbrplus"
 
-RAW_HOST="githubusercontent.com"
+RAW_HOST="raw.githubusercontent.com"
 BASE_URL="https://${RAW_HOST}/${GITHUB_USER}/${GITHUB_REPO}/${BRANCH}"
 
 # 2019原版 RPM 包官方 MD5 指纹（防篡改校验）
